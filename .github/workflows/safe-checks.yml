@@ -25,9 +25,13 @@ jobs:
           
           html = Path('index.html').read_text(encoding='utf-8')
           Checker().feed(html)
-          required = ['registrationsModule', 'pendingRegistrationBadge', 'loadRegistrationRequests', 'list_requests', 'review_request', 'approve', 'reject', 'super-admin-registration-requests']
+          required = ['registrationsModule', 'pendingRegistrationBadge', 'loadRegistrationRequests', 'list_requests', 'review_request', 'approve', 'reject', 'super-admin-registration-requests', 'registered by their owners through the Ndaba POS owner portal']
           missing = [item for item in required if item not in html]
           if missing:
               raise SystemExit('Missing registration review requirements: ' + ', '.join(missing))
-          print('Super Admin static checks passed.')
+          forbidden = ['Register new shop', 'showCreateShopBtn', 'createShopForm', 'create_shop']
+          present = [item for item in forbidden if item in html]
+          if present:
+              raise SystemExit('Manual Super Admin shop registration must be removed: ' + ', '.join(present))
+          print('Super Admin inbox and owner self-registration checks passed.')
           PY
