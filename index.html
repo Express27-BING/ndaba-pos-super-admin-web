@@ -25,7 +25,7 @@
     <div class="links"><button class="link" id="forgotBtn" type="button">Forgot your password?</button></div><div class="message" id="loginMsg" role="status"></div>
   </section>
   <section class="card hidden" id="recoveryPanel"><div class="eyebrow">Account recovery</div><h2>Set a new password</h2><p class="sub">Choose a strong password for your Ndaba POS Super Admin account.</p><form id="recoveryForm"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="10" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="10" required><button id="savePasswordBtn" type="submit">Save new password</button></form><div class="message" id="recoveryMsg" role="status"></div></section>
-  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div><div class="tile" id="plansTile" role="button" tabindex="0"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile"><strong>Payments</strong><span>Payment verification</span></div><div class="tile"><strong>Reports</strong><span>Platform reporting</span></div></div>
+  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div><div class="tile" id="plansTile" role="button" tabindex="0"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile" id="paymentsTile" role="button" tabindex="0"><strong>Payments</strong><span>Payment verification</span></div><div class="tile"><strong>Reports</strong><span>Platform reporting</span></div></div>
   <section class="module hidden" id="plansModule">
   <div class="dashhead"><div><h3>Plans / Subscriptions</h3><p class="sub" style="margin:5px 0 0">Manage the plans offered to Ndaba POS shops.</p></div><button class="secondary" id="backFromPlansBtn" type="button">Back</button></div>
   <div class="notice" style="margin-top:14px">Turning a plan off prevents it from being offered for new assignments. It does not cancel or change subscriptions already attached to shops.</div>
@@ -33,6 +33,26 @@
   <div id="plansMsg" class="message" role="status"></div>
   <div id="plansList" class="shoplist"><div class="empty">Plans have not been loaded yet.</div></div>
 </section>
+
+  <section class="module hidden" id="paymentsModule">
+    <div class="dashhead"><div><h3>Payments / Payment Verification</h3><p class="sub" style="margin:5px 0 0">Review subscription payments submitted by registered shops.</p></div><button class="secondary" id="backFromPaymentsBtn" type="button">Back</button></div>
+    <div class="tiles" style="margin-top:16px">
+      <div class="tile"><strong id="pendingPaymentCount">—</strong><span>Pending review</span></div>
+      <div class="tile"><strong id="verifiedPaymentCount">—</strong><span>Approved payments</span></div>
+      <div class="tile"><strong id="rejectedPaymentCount">—</strong><span>Rejected payments</span></div>
+      <div class="tile"><strong id="verifiedPaymentTotal">—</strong><span>Approved total (loaded records)</span></div>
+    </div>
+    <div class="notice">Approving a payment activates the pending subscription only after the server checks the amount and currency against the selected plan. Rejecting a payment requires a reason. Existing active subscriptions are retained until a replacement payment is approved.</div>
+    <div class="dashhead" style="margin-top:20px"><h3 style="margin:0">Payment records</h3><button class="secondary" id="refreshPaymentsBtn" type="button">Refresh</button></div>
+    <label for="paymentFilter">Filter payments</label>
+    <select id="paymentFilter" style="width:100%;padding:12px;border-radius:10px;border:1px solid #465674;background:#0d172b;color:white;font:inherit">
+      <option value="pending">Pending review</option><option value="verified">Approved</option><option value="failed">Rejected</option><option value="refunded">Refunded</option><option value="all">All payments</option>
+    </select>
+    <div id="paymentsMsg" class="message" role="status"></div>
+    <div id="paymentsList" class="shoplist"><div class="empty">Payment records have not been loaded yet.</div></div>
+    <section id="paymentDetails" class="shoprow hidden" aria-live="polite"></section>
+  </section>
+
   <section class="module hidden" id="shopsModule"><div class="dashhead"><div><h3>Shops</h3><p class="sub" style="margin:5px 0 0">Select a shop to view its plan and registration details.</p></div><button class="secondary" id="backToDashboardBtn" type="button">Back</button></div><p class="sub" style="margin-top:14px">Register a shop and send its Owner a secure email invitation. Invitations expire after 1 hour.</p><button type="button" id="showCreateShopBtn">Register new shop</button><form id="createShopForm" class="hidden"><div class="grid2"><div><label for="shopName">Shop / business name *</label><input id="shopName" maxlength="120" required placeholder="e.g. Example Store"></div><div><label for="tradingName">Trading name</label><input id="tradingName" maxlength="120" placeholder="Optional"></div><div><label for="ownerEmail">Owner email *</label><input id="ownerEmail" type="email" maxlength="254" required placeholder="owner@example.com"></div><div><label for="shopPhone">Shop phone</label><input id="shopPhone" maxlength="40" placeholder="Optional"></div><div><label for="businessType">Business type</label><input id="businessType" maxlength="80" placeholder="e.g. Retail"></div><div><label for="shopAddress">Physical address</label><input id="shopAddress" maxlength="300" placeholder="Optional"></div></div><button id="createShopBtn" type="submit">Register shop &amp; send invitation</button><button class="secondary" id="cancelCreateShopBtn" type="button">Cancel</button></form><div class="message" id="shopsMsg" role="status"></div><div class="dashhead" style="margin-top:22px"><h3 style="margin:0">Registered shops</h3><button class="secondary" id="refreshShopsBtn" type="button">Refresh</button></div><div id="shopsList" class="shoplist"><div class="empty">Loading registered shops…</div></div><section id="shopDetails" class="shoprow hidden" aria-live="polite"></section></section><div class="notice">Plans / Subscriptions lets you review the three platform plans and control whether each is available for new assignments. Existing shop subscriptions are not changed when a plan is deactivated.</div><div class="message show" id="dashMsg">Authorised Super Admin session.</div></section><p class="foot">Ndaba POS · Authorised administration only</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -113,6 +133,132 @@
  $("plansTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("plansTile").click()}});
  $("backFromPlansBtn").addEventListener("click",()=>{$("plansModule").classList.add("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"})});
  $("refreshPlansBtn").addEventListener("click",loadPlans);
+
+
+ const paymentsList=$("paymentsList");
+ let paymentRecords=[];
+ let paymentFilter="pending";
+ function paymentDate(value){
+  if(!value)return "Not provided";
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?"Not available":d.toLocaleString();
+ }
+ function paymentBusiness(payment){
+  const b=payment.businesses||{};
+  return b.trading_name||b.name||"Unknown shop";
+ }
+ function paymentPlan(payment){
+  const sub=payment.business_subscriptions||{};
+  const p=sub.subscription_plans||{};
+  return p.name||"Plan not available";
+ }
+ function paymentReference(payment){
+  return payment.provider_reference||payment.external_transaction_id||"Not supplied";
+ }
+ function paymentStatusLabel(status){
+  return status==="verified"?"Approved":status==="failed"?"Rejected":status==="refunded"?"Refunded":status==="pending"?"Pending review":status||"Unknown";
+ }
+ function paymentMoney(amount,currency){
+  const n=Number(amount);
+  return (currency||"")+" "+(Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):"—");
+ }
+ function updatePaymentSummary(){
+  const pending=paymentRecords.filter(p=>p.status==="pending");
+  const verified=paymentRecords.filter(p=>p.status==="verified");
+  const rejected=paymentRecords.filter(p=>p.status==="failed");
+  const total=verified.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+  const currency=verified[0]?.currency_code||"SZL";
+  $("pendingPaymentCount").textContent=String(pending.length);
+  $("verifiedPaymentCount").textContent=String(verified.length);
+  $("rejectedPaymentCount").textContent=String(rejected.length);
+  $("verifiedPaymentTotal").textContent=paymentMoney(total,currency);
+ }
+ function paymentLine(parent,label,value){
+  const line=document.createElement("div");line.className="detail-line";
+  const strong=document.createElement("strong");strong.textContent=label+": ";
+  line.append(strong,document.createTextNode(value==null||value===""?"Not provided":String(value)));
+  parent.append(line);
+ }
+ function showPaymentDetails(payment){
+  paymentsList.classList.add("hidden");
+  const panel=$("paymentDetails");panel.classList.remove("hidden");panel.replaceChildren();
+  const back=document.createElement("button");back.type="button";back.className="secondary detail-back";back.textContent="← Back to payments";back.addEventListener("click",()=>{panel.classList.add("hidden");paymentsList.classList.remove("hidden")});panel.append(back);
+  const title=document.createElement("h4");title.className="detail-title";title.textContent=paymentBusiness(payment);panel.append(title);
+  const sub=payment.business_subscriptions||{};const plan=sub.subscription_plans||{};const business=payment.businesses||{};
+  paymentLine(panel,"Shop",paymentBusiness(payment));
+  paymentLine(panel,"Shop email",business.email);
+  paymentLine(panel,"Shop phone",business.phone);
+  paymentLine(panel,"Plan",paymentPlan(payment));
+  paymentLine(panel,"Amount",paymentMoney(payment.amount,payment.currency_code));
+  paymentLine(panel,"Payment method",payment.payment_method==="mtn_momo"?"MTN MoMo":payment.payment_method);
+  paymentLine(panel,"Transaction reference",paymentReference(payment));
+  paymentLine(panel,"Payment provider",payment.payment_provider);
+  paymentLine(panel,"Submitted",paymentDate(payment.created_at));
+  paymentLine(panel,"Paid at",paymentDate(payment.paid_at));
+  paymentLine(panel,"Status",paymentStatusLabel(payment.status));
+  paymentLine(panel,"Reviewed at",paymentDate(payment.reviewed_at));
+  paymentLine(panel,"Review note",payment.review_note);
+  const proof=document.createElement("div");proof.className="notice";proof.textContent="Proof of payment: this payment record does not currently contain a proof-file attachment. The owner upload and secure proof viewer still need to be connected.";panel.append(proof);
+  if(payment.status==="pending"){
+   const actions=document.createElement("div");actions.className="grid2";
+   const approve=document.createElement("button");approve.type="button";approve.textContent="Approve payment";
+   const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent="Reject payment";
+   approve.addEventListener("click",()=>reviewPayment(payment,"verify",approve));
+   reject.addEventListener("click",()=>reviewPayment(payment,"reject",reject));
+   actions.append(approve,reject);panel.append(actions);
+  }
+ }
+ async function reviewPayment(payment,decision,button){
+  let reviewNote=null;
+  if(decision==="reject"){
+   reviewNote=window.prompt("Enter the reason for rejecting this payment (3–500 characters):");
+   if(reviewNote===null)return;
+   reviewNote=reviewNote.trim();
+   if(reviewNote.length<3||reviewNote.length>500){showPaymentsMessage("Please enter a rejection reason between 3 and 500 characters.","error");return}
+   if(!window.confirm("Reject this payment? The pending subscription will not be activated."))return;
+  }else if(!window.confirm("Approve this payment? The server will verify the amount and currency, then activate the pending subscription."))return;
+  button.disabled=true;button.textContent="Processing…";
+  const {data,error}=await client.functions.invoke("super-admin-payments",{body:{action:"review_payment",payment_id:payment.id,decision,review_note:reviewNote}});
+  if(error||!data?.ok){
+   button.disabled=false;button.textContent=decision==="verify"?"Approve payment":"Reject payment";
+   showPaymentsMessage(data?.message||error?.message||"The payment could not be reviewed.","error");return;
+  }
+  showPaymentsMessage(data.message||"Payment review completed.","success");
+  $("paymentDetails").classList.add("hidden");paymentsList.classList.remove("hidden");
+  await loadPayments();
+ }
+ function renderPayments(){
+  paymentsList.replaceChildren();
+  const records=paymentFilter==="all"?paymentRecords:paymentRecords.filter(p=>p.status===paymentFilter);
+  if(!records.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No payments found for this filter.";paymentsList.append(empty);return}
+  records.forEach(payment=>{
+   const card=document.createElement("div");card.className="shoprow";
+   const name=document.createElement("strong");name.textContent=paymentBusiness(payment);
+   const details=document.createElement("small");details.textContent=paymentPlan(payment)+" · "+paymentMoney(payment.amount,payment.currency_code);
+   const meta=document.createElement("small");meta.textContent=paymentStatusLabel(payment.status)+" · "+paymentDate(payment.created_at)+" · Ref: "+paymentReference(payment);
+   const open=document.createElement("button");open.type="button";open.className="secondary";open.textContent="View payment";open.addEventListener("click",()=>showPaymentDetails(payment));
+   card.append(name,details,meta,open);paymentsList.append(card);
+  });
+ }
+ function showPaymentsMessage(text,type=""){msg("paymentsMsg",text,type)}
+ async function loadPayments(){
+  $("refreshPaymentsBtn").disabled=true;clearMsg("paymentsMsg");
+  paymentsList.classList.remove("hidden");$("paymentDetails").classList.add("hidden");
+  paymentsList.innerHTML='<div class="empty">Loading payment records…</div>';
+  const {data,error}=await client.functions.invoke("super-admin-payments",{body:{action:"list_payments",status:"all"}});
+  $("refreshPaymentsBtn").disabled=false;
+  if(error||!data?.ok){paymentsList.innerHTML='<div class="empty">Could not load payment records. Refresh and try again.</div>';showPaymentsMessage(data?.message||error?.message||"Could not load payment records.","error");return}
+  paymentRecords=Array.isArray(data.payments)?data.payments:[];
+  updatePaymentSummary();renderPayments();
+ }
+ $("paymentsTile").addEventListener("click",()=>{
+  $("shopsModule").classList.add("hidden");$("plansModule").classList.add("hidden");$("paymentsModule").classList.remove("hidden");
+  $("paymentsModule").scrollIntoView({behavior:"smooth",block:"start"});loadPayments();
+ });
+ $("paymentsTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("paymentsTile").click()}});
+ $("backFromPaymentsBtn").addEventListener("click",()=>{$("paymentsModule").classList.add("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("refreshPaymentsBtn").addEventListener("click",loadPayments);
+ $("paymentFilter").addEventListener("change",e=>{paymentFilter=e.target.value;renderPayments()});
 
  const shopsList=$("shopsList");
  function showShopsMessage(text,type=""){msg("shopsMsg",text,type)}
