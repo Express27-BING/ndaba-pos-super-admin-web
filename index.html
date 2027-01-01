@@ -25,8 +25,15 @@
     <div class="links"><button class="link" id="forgotBtn" type="button">Forgot your password?</button></div><div class="message" id="loginMsg" role="status"></div>
   </section>
   <section class="card hidden" id="recoveryPanel"><div class="eyebrow">Account recovery</div><h2>Set a new password</h2><p class="sub">Choose a strong password for your Ndaba POS Super Admin account.</p><form id="recoveryForm"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="10" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="10" required><button id="savePasswordBtn" type="submit">Save new password</button></form><div class="message" id="recoveryMsg" role="status"></div></section>
-  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div><div class="tile"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile"><strong>Payments</strong><span>Payment verification</span></div><div class="tile"><strong>Reports</strong><span>Platform reporting</span></div></div>
-  <section class="module hidden" id="shopsModule"><div class="dashhead"><div><h3>Shops</h3><p class="sub" style="margin:5px 0 0">Select a shop to view its plan and registration details.</p></div><button class="secondary" id="backToDashboardBtn" type="button">Back</button></div><p class="sub" style="margin-top:14px">Register a shop and send its Owner a secure email invitation. Invitations expire after 1 hour.</p><button type="button" id="showCreateShopBtn">Register new shop</button><form id="createShopForm" class="hidden"><div class="grid2"><div><label for="shopName">Shop / business name *</label><input id="shopName" maxlength="120" required placeholder="e.g. Example Store"></div><div><label for="tradingName">Trading name</label><input id="tradingName" maxlength="120" placeholder="Optional"></div><div><label for="ownerEmail">Owner email *</label><input id="ownerEmail" type="email" maxlength="254" required placeholder="owner@example.com"></div><div><label for="shopPhone">Shop phone</label><input id="shopPhone" maxlength="40" placeholder="Optional"></div><div><label for="businessType">Business type</label><input id="businessType" maxlength="80" placeholder="e.g. Retail"></div><div><label for="shopAddress">Physical address</label><input id="shopAddress" maxlength="300" placeholder="Optional"></div></div><button id="createShopBtn" type="submit">Register shop &amp; send invitation</button><button class="secondary" id="cancelCreateShopBtn" type="button">Cancel</button></form><div class="message" id="shopsMsg" role="status"></div><div class="dashhead" style="margin-top:22px"><h3 style="margin:0">Registered shops</h3><button class="secondary" id="refreshShopsBtn" type="button">Refresh</button></div><div id="shopsList" class="shoplist"><div class="empty">Loading registered shops…</div></div><section id="shopDetails" class="shoprow hidden" aria-live="polite"></section></section><div class="notice">Other administration areas (subscriptions, payments and reports) will be added in later stages.</div><div class="message show" id="dashMsg">Authorised Super Admin session.</div></section><p class="foot">Ndaba POS · Authorised administration only</p>
+  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div><div class="tile" id="plansTile" role="button" tabindex="0"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile"><strong>Payments</strong><span>Payment verification</span></div><div class="tile"><strong>Reports</strong><span>Platform reporting</span></div></div>
+  <section class="module hidden" id="plansModule">
+  <div class="dashhead"><div><h3>Plans / Subscriptions</h3><p class="sub" style="margin:5px 0 0">Manage the plans offered to Ndaba POS shops.</p></div><button class="secondary" id="backFromPlansBtn" type="button">Back</button></div>
+  <div class="notice" style="margin-top:14px">Turning a plan off prevents it from being offered for new assignments. It does not cancel or change subscriptions already attached to shops.</div>
+  <div class="dashhead" style="margin-top:20px"><h3 style="margin:0">Available plans</h3><button class="secondary" id="refreshPlansBtn" type="button">Refresh</button></div>
+  <div id="plansMsg" class="message" role="status"></div>
+  <div id="plansList" class="shoplist"><div class="empty">Plans have not been loaded yet.</div></div>
+</section>
+  <section class="module hidden" id="shopsModule"><div class="dashhead"><div><h3>Shops</h3><p class="sub" style="margin:5px 0 0">Select a shop to view its plan and registration details.</p></div><button class="secondary" id="backToDashboardBtn" type="button">Back</button></div><p class="sub" style="margin-top:14px">Register a shop and send its Owner a secure email invitation. Invitations expire after 1 hour.</p><button type="button" id="showCreateShopBtn">Register new shop</button><form id="createShopForm" class="hidden"><div class="grid2"><div><label for="shopName">Shop / business name *</label><input id="shopName" maxlength="120" required placeholder="e.g. Example Store"></div><div><label for="tradingName">Trading name</label><input id="tradingName" maxlength="120" placeholder="Optional"></div><div><label for="ownerEmail">Owner email *</label><input id="ownerEmail" type="email" maxlength="254" required placeholder="owner@example.com"></div><div><label for="shopPhone">Shop phone</label><input id="shopPhone" maxlength="40" placeholder="Optional"></div><div><label for="businessType">Business type</label><input id="businessType" maxlength="80" placeholder="e.g. Retail"></div><div><label for="shopAddress">Physical address</label><input id="shopAddress" maxlength="300" placeholder="Optional"></div></div><button id="createShopBtn" type="submit">Register shop &amp; send invitation</button><button class="secondary" id="cancelCreateShopBtn" type="button">Cancel</button></form><div class="message" id="shopsMsg" role="status"></div><div class="dashhead" style="margin-top:22px"><h3 style="margin:0">Registered shops</h3><button class="secondary" id="refreshShopsBtn" type="button">Refresh</button></div><div id="shopsList" class="shoplist"><div class="empty">Loading registered shops…</div></div><section id="shopDetails" class="shoprow hidden" aria-live="polite"></section></section><div class="notice">Plans / Subscriptions lets you review the three platform plans and control whether each is available for new assignments. Existing shop subscriptions are not changed when a plan is deactivated.</div><div class="message show" id="dashMsg">Authorised Super Admin session.</div></section><p class="foot">Ndaba POS · Authorised administration only</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -53,6 +60,60 @@
  let recoverySessionReady=false,recoveryEventSeen=false;
  client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session?.access_token){recoveryEventSeen=true;recoverySessionReady=true;show("recoveryPanel");clearMsg("recoveryMsg");msg("recoveryMsg","Secure recovery session verified. You may now set your new password.","success")}else if(session?.access_token&&recoveryEventSeen){recoverySessionReady=true}});
  $("recoveryForm").addEventListener("submit",async e=>{e.preventDefault();clearMsg("recoveryMsg");const p=$("newPassword").value,c=$("confirmPassword").value;if(p.length<10){msg("recoveryMsg","Use at least 10 characters.","error");return}if(p!==c){msg("recoveryMsg","The passwords do not match.","error");return}const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError||!session?.access_token){recoverySessionReady=false;msg("recoveryMsg","No active recovery session was received. Please request a fresh recovery email and open its link in the same browser where you requested it. Do not enter your password again until this page confirms the secure recovery session.","error");return}if((session.user?.email||"").toLowerCase()!==ADMIN_EMAIL){msg("recoveryMsg","This recovery session does not belong to the authorised Super Admin account.","error");return}busy("savePasswordBtn",true,"Saving…");const {error}=await client.auth.updateUser({password:p});busy("savePasswordBtn",false);if(error){msg("recoveryMsg",error.message,"error");return}msg("recoveryMsg","Your password has been updated successfully. You can now sign in.","success");$("recoveryForm").reset();setTimeout(()=>{show("loginPanel");msg("loginMsg","Password updated. Please sign in.","success")},1800)});
+
+ const plansList=$("plansList");
+ function showPlansMessage(text,type=""){msg("plansMsg",text,type)}
+ function formatPlanPrice(plan){
+  const amount=Number(plan.price_amount);
+  const currency=plan.currency_code||"";
+  if(!Number.isFinite(amount))return String(plan.price_amount||"Price unavailable");
+  return currency+" "+amount.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ }
+ function planTerm(plan){
+  if(plan.billing_interval==="monthly")return "Monthly";
+  if(plan.billing_interval==="yearly")return "Yearly";
+  if(plan.billing_interval==="once_off")return "Lifetime · once-off";
+  return plan.billing_interval||"Term not specified";
+ }
+ async function loadPlans(){
+  plansList.innerHTML='<div class="empty">Loading plans…</div>';
+  $("refreshPlansBtn").disabled=true;clearMsg("plansMsg");
+  const {data,error}=await client.functions.invoke("super-admin-plans",{body:{action:"list_plans"}});
+  $("refreshPlansBtn").disabled=false;
+  if(error||!data?.ok){plansList.innerHTML='<div class="empty">Could not load plans. Refresh and try again.</div>';showPlansMessage(data?.message||error?.message||"Could not load subscription plans.","error");return}
+  const plans=Array.isArray(data.plans)?data.plans:[];
+  if(!plans.length){plansList.innerHTML='<div class="empty">No platform plans were found.</div>';return}
+  plansList.replaceChildren();
+  plans.forEach(plan=>{
+   const card=document.createElement("div");card.className="shoprow";
+   const name=document.createElement("strong");name.textContent=plan.name||"Unnamed plan";
+   const details=document.createElement("small");details.textContent=formatPlanPrice(plan)+" · "+planTerm(plan);
+   const status=document.createElement("small");status.textContent=plan.is_active?"Status: Active · available for assignment":"Status: Inactive · unavailable for new assignment";
+   status.style.color=plan.is_active?"var(--ok)":"var(--danger)";
+   const action=document.createElement("button");action.type="button";action.className="secondary";action.textContent=plan.is_active?"Deactivate plan":"Activate plan";
+   action.addEventListener("click",async()=>{
+    const next=!plan.is_active;
+    const confirmText=next
+     ?"Activate "+(plan.name||"this plan")+" so it can be offered for new assignments?"
+     :"Deactivate "+(plan.name||"this plan")+"? Existing shop subscriptions will remain unchanged, but this plan will no longer be available for new assignments.";
+    if(!window.confirm(confirmText))return;
+    action.disabled=true;action.textContent="Saving…";
+    const {data:result,error:saveError}=await client.functions.invoke("super-admin-plans",{body:{action:"set_plan_active",plan_id:plan.id,is_active:next}});
+    if(saveError||!result?.ok){action.disabled=false;action.textContent=plan.is_active?"Deactivate plan":"Activate plan";showPlansMessage(result?.message||saveError?.message||"The plan status was not changed.","error");return}
+    showPlansMessage(result.message||"Plan status updated.","success");
+    await loadPlans();
+   });
+   card.append(name,details,status,action);plansList.append(card);
+  });
+ }
+ $("plansTile").addEventListener("click",()=>{
+  $("shopsModule").classList.add("hidden");$("plansModule").classList.remove("hidden");
+  $("plansModule").scrollIntoView({behavior:"smooth",block:"start"});loadPlans();
+ });
+ $("plansTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("plansTile").click()}});
+ $("backFromPlansBtn").addEventListener("click",()=>{$("plansModule").classList.add("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("refreshPlansBtn").addEventListener("click",loadPlans);
+
  const shopsList=$("shopsList");
  function showShopsMessage(text,type=""){msg("shopsMsg",text,type)}
  function shopDate(value){if(!value)return "Date unavailable";const d=new Date(value);return Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleDateString()}
