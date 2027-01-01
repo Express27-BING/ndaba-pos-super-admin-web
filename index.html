@@ -25,7 +25,8 @@
     <div class="links"><button class="link" id="forgotBtn" type="button">Forgot your password?</button></div><div class="message" id="loginMsg" role="status"></div>
   </section>
   <section class="card hidden" id="recoveryPanel"><div class="eyebrow">Account recovery</div><h2>Set a new password</h2><p class="sub">Choose a strong password for your Ndaba POS Super Admin account.</p><form id="recoveryForm"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="10" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="10" required><button id="savePasswordBtn" type="submit">Save new password</button></form><div class="message" id="recoveryMsg" role="status"></div></section>
-  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div><div class="tile" id="plansTile" role="button" tabindex="0"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile" id="paymentsTile" role="button" tabindex="0"><strong>Payments</strong><span>Payment verification</span></div><div class="tile" id="reportsTile" role="button" tabindex="0"><strong>Reports</strong><span>Platform reporting</span></div></div>
+  <section class="card hidden" id="dashboardPanel"><div class="dashhead"><div><div class="eyebrow">Platform control</div><h2>Super Admin</h2></div><button id="signOutBtn" type="button">Sign out</button></div><p class="sub" id="welcomeText">You are signed in.</p><div class="tiles"><div class="tile" id="shopsTile" role="button" tabindex="0"><strong>Shops</strong><span>Shop management</span></div>
+<div class="tile" id="registrationsTile" role="button" tabindex="0"><strong>Registrations</strong><span>Review new shop applications</span></div><div class="tile" id="plansTile" role="button" tabindex="0"><strong>Plans</strong><span>Subscriptions</span></div><div class="tile" id="paymentsTile" role="button" tabindex="0"><strong>Payments</strong><span>Payment verification</span></div><div class="tile" id="reportsTile" role="button" tabindex="0"><strong>Reports</strong><span>Platform reporting</span></div></div>
   <section class="module hidden" id="plansModule">
   <div class="dashhead"><div><h3>Plans / Subscriptions</h3><p class="sub" style="margin:5px 0 0">Manage the plans offered to Ndaba POS shops.</p></div><button class="secondary" id="backFromPlansBtn" type="button">Back</button></div>
   <div class="notice" style="margin-top:14px">Turning a plan off prevents it from being offered for new assignments. It does not cancel or change subscriptions already attached to shops.</div>
@@ -63,7 +64,14 @@
 <h4 style="color:var(--gold);margin:20px 0 8px">Payments and verified revenue</h4><div class="tiles"><div class="tile"><strong id="reportTotalPayments">—</strong><span>Total payment records</span></div><div class="tile"><strong id="reportPendingPayments">—</strong><span>Pending payment records</span></div></div>
 <div class="shoprow" style="margin-top:12px"><strong>Payments by status and currency</strong><div id="reportPaymentBreakdown" class="shoplist"><div class="empty">No report loaded.</div></div></div>
 <div class="shoprow" style="margin-top:12px"><strong>Verified revenue only</strong><div id="reportRevenue" class="shoplist"><div class="empty">No report loaded.</div></div><small style="color:var(--muted)">Currencies are kept separate. Pending and rejected payments are not counted as revenue.</small></div>
-</section>\n  <section class="module hidden" id="shopsModule"><div class="dashhead"><div><h3>Shops</h3><p class="sub" style="margin:5px 0 0">Select a shop to view its plan and registration details.</p></div><button class="secondary" id="backToDashboardBtn" type="button">Back</button></div><p class="sub" style="margin-top:14px">Register a shop and send its Owner a secure email invitation. Invitations expire after 1 hour.</p><button type="button" id="showCreateShopBtn">Register new shop</button><form id="createShopForm" class="hidden"><div class="grid2"><div><label for="shopName">Shop / business name *</label><input id="shopName" maxlength="120" required placeholder="e.g. Example Store"></div><div><label for="tradingName">Trading name</label><input id="tradingName" maxlength="120" placeholder="Optional"></div><div><label for="ownerEmail">Owner email *</label><input id="ownerEmail" type="email" maxlength="254" required placeholder="owner@example.com"></div><div><label for="shopPhone">Shop phone</label><input id="shopPhone" maxlength="40" placeholder="Optional"></div><div><label for="businessType">Business type</label><input id="businessType" maxlength="80" placeholder="e.g. Retail"></div><div><label for="shopAddress">Physical address</label><input id="shopAddress" maxlength="300" placeholder="Optional"></div></div><button id="createShopBtn" type="submit">Register shop &amp; send invitation</button><button class="secondary" id="cancelCreateShopBtn" type="button">Cancel</button></form><div class="message" id="shopsMsg" role="status"></div><div class="dashhead" style="margin-top:22px"><h3 style="margin:0">Registered shops</h3><button class="secondary" id="refreshShopsBtn" type="button">Refresh</button></div><div id="shopsList" class="shoplist"><div class="empty">Loading registered shops…</div></div><section id="shopDetails" class="shoprow hidden" aria-live="polite"></section></section><div class="notice">Plans / Subscriptions lets you review the three platform plans and control whether each is available for new assignments. Existing shop subscriptions are not changed when a plan is deactivated.</div><div class="message show" id="dashMsg">Authorised Super Admin session.</div></section><p class="foot">Ndaba POS · Authorised administration only</p>
+</section>\n  <section class="module hidden" id="registrationsModule">
+  <div class="dashhead"><div><h3>Shop Registration Requests</h3><p class="sub" style="margin:5px 0 0">Review applications submitted by owners after email verification.</p></div><button class="secondary" id="backFromRegistrationsBtn" type="button">Back</button></div>
+  <div class="tiles" style="margin-top:16px"><div class="tile"><strong id="pendingRegistrationCount">—</strong><span>Pending applications</span></div></div>
+  <div class="dashhead" style="margin-top:16px"><h3 style="margin:0">Applications awaiting review</h3><button class="secondary" id="refreshRegistrationsBtn" type="button">Refresh</button></div>
+  <div class="message" id="registrationsMsg" role="status"></div>
+  <div id="registrationsList" class="shoplist"><div class="empty">Applications have not been loaded yet.</div></div>
+</section>
+<section class="module hidden" id="shopsModule"><div class="dashhead"><div><h3>Shops</h3><p class="sub" style="margin:5px 0 0">Select a shop to view its plan and registration details.</p></div><button class="secondary" id="backToDashboardBtn" type="button">Back</button></div><p class="sub" style="margin-top:14px">Register a shop and send its Owner a secure email invitation. Invitations expire after 1 hour.</p><button type="button" id="showCreateShopBtn">Register new shop</button><form id="createShopForm" class="hidden"><div class="grid2"><div><label for="shopName">Shop / business name *</label><input id="shopName" maxlength="120" required placeholder="e.g. Example Store"></div><div><label for="tradingName">Trading name</label><input id="tradingName" maxlength="120" placeholder="Optional"></div><div><label for="ownerEmail">Owner email *</label><input id="ownerEmail" type="email" maxlength="254" required placeholder="owner@example.com"></div><div><label for="shopPhone">Shop phone</label><input id="shopPhone" maxlength="40" placeholder="Optional"></div><div><label for="businessType">Business type</label><input id="businessType" maxlength="80" placeholder="e.g. Retail"></div><div><label for="shopAddress">Physical address</label><input id="shopAddress" maxlength="300" placeholder="Optional"></div></div><button id="createShopBtn" type="submit">Register shop &amp; send invitation</button><button class="secondary" id="cancelCreateShopBtn" type="button">Cancel</button></form><div class="message" id="shopsMsg" role="status"></div><div class="dashhead" style="margin-top:22px"><h3 style="margin:0">Registered shops</h3><button class="secondary" id="refreshShopsBtn" type="button">Refresh</button></div><div id="shopsList" class="shoplist"><div class="empty">Loading registered shops…</div></div><section id="shopDetails" class="shoprow hidden" aria-live="polite"></section></section><div class="notice">Plans / Subscriptions lets you review the three platform plans and control whether each is available for new assignments. Existing shop subscriptions are not changed when a plan is deactivated.</div><div class="message show" id="dashMsg">Authorised Super Admin session.</div></section><p class="foot">Ndaba POS · Authorised administration only</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -300,6 +308,66 @@ const shopsList=$("shopsList");
   const lines=[["Shop number",String(index+1)],["Registered name",shop.name||"Not provided"],["Subscription plan",typeof planValue==="string"?planValue:(planValue?.name||planValue?.plan_name||"Plan information not available")],["Plan status",statusValue||"Not available"],["Date registered",shopDate(shop.created_at)],["Owner email",shop.email||"Not provided"],["Phone",shop.phone||"Not provided"],["Business type",shop.business_type||"Not provided"],["Physical address",shop.physical_address||shop.address||"Not provided"]];
   lines.forEach(([label,value])=>{const line=document.createElement("div");line.className="detail-line";const strong=document.createElement("strong");strong.textContent=label+": ";line.append(strong,document.createTextNode(String(value)));panel.append(line)});
  }
+ const registrationsList=$("registrationsList");
+ let registrationRequests=[];
+ function registrationDate(value){if(!value)return "Date unavailable";const d=new Date(value);return Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleString()}
+ function showRegistrationsMessage(text,type=""){msg("registrationsMsg",text,type)}
+ function renderRegistrationRequests(){
+  registrationsList.replaceChildren();
+  $("pendingRegistrationCount").textContent=String(registrationRequests.length);
+  if(!registrationRequests.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="There are no pending shop applications.";registrationsList.append(empty);return}
+  registrationRequests.forEach(request=>{
+   const card=document.createElement("article");card.className="shoprow";
+   const title=document.createElement("strong");title.textContent=request.business_name||"Unnamed business";
+   const owner=document.createElement("small");owner.textContent="Owner: "+(request.owner_full_name||"Not provided");
+   const email=document.createElement("small");email.textContent="Email: "+(request.email||"Not provided");
+   const phone=document.createElement("small");phone.textContent="Phone: "+(request.phone||"Not provided");
+   const date=document.createElement("small");date.textContent="Submitted: "+registrationDate(request.created_at);
+   const actions=document.createElement("div");actions.className="grid2";
+   const approve=document.createElement("button");approve.type="button";approve.textContent="Approve shop";
+   const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent="Reject application";
+   approve.addEventListener("click",()=>reviewRegistrationRequest(request,"approve",approve));
+   reject.addEventListener("click",()=>reviewRegistrationRequest(request,"reject",reject));
+   actions.append(approve,reject);card.append(title,owner,email,phone,date,actions);registrationsList.append(card);
+  });
+ }
+ async function loadRegistrationRequests(){
+  $("refreshRegistrationsBtn").disabled=true;clearMsg("registrationsMsg");
+  registrationsList.innerHTML='<div class="empty">Loading pending applications…</div>';
+  const {data,error}=await client.functions.invoke("super-admin-registration-requests",{body:{action:"list_requests"}});
+  $("refreshRegistrationsBtn").disabled=false;
+  if(error||!data?.ok){registrationsList.innerHTML='<div class="empty">Could not load shop applications. Refresh and try again.</div>';showRegistrationsMessage(data?.message||error?.message||"Could not load applications.","error");return}
+  registrationRequests=Array.isArray(data.requests)?data.requests:[];
+  renderRegistrationRequests();
+ }
+ async function reviewRegistrationRequest(request,decision,button){
+  let reason=null;
+  if(decision==="reject"){
+   reason=window.prompt("Enter the reason for rejecting this shop application (3–500 characters):");
+   if(reason===null)return;
+   reason=reason.trim();
+   if(reason.length<3||reason.length>500){showRegistrationsMessage("Enter a rejection reason between 3 and 500 characters.","error");return}
+   if(!window.confirm("Reject this shop application?"))return;
+  }else if(!window.confirm("Approve "+(request.business_name||"this shop")+"? This creates its owner account, Main Branch, Main Till and initial 7-day trial."))return;
+  button.disabled=true;button.textContent="Processing…";
+  const {data,error}=await client.functions.invoke("super-admin-registration-requests",{body:{action:"review_request",request_id:request.id,decision,reason}});
+  if(error||!data?.ok){
+   button.disabled=false;button.textContent=decision==="approve"?"Approve shop":"Reject application";
+   showRegistrationsMessage(data?.message||error?.message||"The application could not be reviewed.","error");return;
+  }
+  showRegistrationsMessage(data.message||"Application review completed.","success");
+  await loadRegistrationRequests();
+ }
+ $("registrationsTile").addEventListener("click",()=>{
+  ["shopsModule","plansModule","paymentsModule","reportsModule"].forEach(id=>$(id).classList.add("hidden"));
+  $("registrationsModule").classList.remove("hidden");
+  $("registrationsModule").scrollIntoView({behavior:"smooth",block:"start"});
+  loadRegistrationRequests();
+ });
+ $("registrationsTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("registrationsTile").click()}});
+ $("backFromRegistrationsBtn").addEventListener("click",()=>{$("registrationsModule").classList.add("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("refreshRegistrationsBtn").addEventListener("click",loadRegistrationRequests);
+
  async function loadShops(){shopsList.innerHTML='<div class="empty">Loading registered shops…</div>';showShopList();$("refreshShopsBtn").disabled=true;const {data,error}=await client.functions.invoke("super-admin-shops",{body:{action:"list_shops"}});$("refreshShopsBtn").disabled=false;if(error||!data?.ok){shopsList.innerHTML='<div class="empty">Could not load shops. Check your connection and refresh.</div>';showShopsMessage(data?.message||error?.message||"Could not load registered shops.","error");return}const shops=Array.isArray(data.shops)?data.shops:[];if(!shops.length){shopsList.innerHTML='<div class="empty">No shops have been registered yet.</div>';return}shopsList.replaceChildren();shops.forEach((shop,index)=>{const row=document.createElement("button");row.type="button";row.className="shop-choice";const number=document.createElement("span");number.className="shop-number";number.textContent=String(index+1);const name=document.createElement("span");name.className="shop-choice-name";name.textContent=shop.trading_name||shop.name||"Unnamed shop";row.append(number,name);row.addEventListener("click",()=>showShopDetails(shop,index));shopsList.append(row)})}
  $("shopsTile").addEventListener("click",()=>{$("shopsModule").classList.remove("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"});$("shopsModule").scrollIntoView({behavior:"smooth",block:"start"})});
  $("shopsTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("shopsTile").click()}});
