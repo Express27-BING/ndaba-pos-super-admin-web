@@ -144,7 +144,7 @@
   });
  }
  $("plansTile").addEventListener("click",()=>{
-  $("shopsModule").classList.add("hidden");$("plansModule").classList.remove("hidden");
+  $("shopsModule").classList.add("hidden");$("registrationModule").classList.add("hidden");$("plansModule").classList.remove("hidden");
   $("plansModule").scrollIntoView({behavior:"smooth",block:"start"});loadPlans();
  });
  $("plansTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("plansTile").click()}});
@@ -269,7 +269,7 @@
   updatePaymentSummary();renderPayments();
  }
  $("paymentsTile").addEventListener("click",()=>{
-  $("shopsModule").classList.add("hidden");$("plansModule").classList.add("hidden");$("paymentsModule").classList.remove("hidden");
+  $("shopsModule").classList.add("hidden");$("registrationModule").classList.add("hidden");$("plansModule").classList.add("hidden");$("paymentsModule").classList.remove("hidden");
   $("paymentsModule").scrollIntoView({behavior:"smooth",block:"start"});loadPayments();
  });
  $("paymentsTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("paymentsTile").click()}});
@@ -290,7 +290,7 @@ const p=$("reportPaymentBreakdown");p.replaceChildren();if(!d.payments.by_status
 const r=$("reportRevenue");r.replaceChildren();if(!d.payments.verified_revenue.length)reportRow(r,"No verified revenue","No approved payments yet.");d.payments.verified_revenue.forEach(x=>reportRow(r,x.currency_code,reportMoney(x.amount,x.currency_code)+" · "+reportNumber(x.records)+" verified payments"));
 $("reportsUpdated").textContent="Last updated: "+new Date(d.generated_at).toLocaleString()}
 async function loadReports(){$("refreshReportsBtn").disabled=true;clearMsg("reportsMsg");$("reportsUpdated").textContent="Refreshing live records…";const {data,error}=await client.functions.invoke("super-admin-reports",{body:{action:"summary"}});$("refreshReportsBtn").disabled=false;if(error||!data?.ok){$("reportsUpdated").textContent="Report could not be refreshed";msg("reportsMsg",data?.message||error?.message||"Could not load platform reports.","error");return}renderReports(data);msg("reportsMsg","Reports loaded successfully. No records were changed.","success")}
-$("reportsTile").addEventListener("click",()=>{["shopsModule","plansModule","paymentsModule"].forEach(id=>$(id).classList.add("hidden"));$("reportsModule").classList.remove("hidden");$("reportsModule").scrollIntoView({behavior:"smooth",block:"start"});loadReports()});
+$("reportsTile").addEventListener("click",()=>{["shopsModule","registrationModule","plansModule","paymentsModule"].forEach(id=>$(id).classList.add("hidden"));$("reportsModule").classList.remove("hidden");$("reportsModule").scrollIntoView({behavior:"smooth",block:"start"});loadReports()});
 $("reportsTile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("reportsTile").click()}});
 $("backFromReportsBtn").addEventListener("click",()=>{$("reportsModule").classList.add("hidden");$("dashboardPanel").scrollIntoView({behavior:"smooth",block:"start"})});$("refreshReportsBtn").addEventListener("click",loadReports);
 const shopsList=$("shopsList");
