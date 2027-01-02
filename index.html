@@ -341,11 +341,13 @@ const shopsList=$("shopsList");
       ["Owner's full name",request.owner_full_name],
       ["Owner email",request.email],
       ["Phone number",request.phone],
+      ["Physical business address",request.physical_address],
+      ["Business type",request.business_type],
       ["Submitted",registrationDate(request.created_at)],
       ["Application status",request.status||"Pending review"]
      ];
      fields.forEach(([label,value])=>{const line=document.createElement("small");line.style.display="block";line.style.marginTop="8px";line.textContent=label+": "+(value==null||value===""?"Not provided":String(value));detailPanel.append(line)});
-     const note=document.createElement("small");note.style.display="block";note.style.marginTop="12px";note.style.color="var(--muted)";note.textContent="Business address and business type are not currently collected on the shop application form.";detailPanel.append(note);
+     if(!request.physical_address||!request.business_type){const note=document.createElement("small");note.style.display="block";note.style.marginTop="12px";note.style.color="var(--muted)";note.textContent="This application was submitted before the new business details were collected. Ask the applicant to update the application before approval.";detailPanel.append(note);}
     }
    });
    approve.addEventListener("click",()=>reviewRegistrationRequest(request,"approve",approve));
