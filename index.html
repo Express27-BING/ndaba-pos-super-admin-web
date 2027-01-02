@@ -324,11 +324,33 @@ const shopsList=$("shopsList");
    const phone=document.createElement("small");phone.textContent="Phone: "+(request.phone||"Not provided");
    const date=document.createElement("small");date.textContent="Submitted: "+registrationDate(request.created_at);
    const actions=document.createElement("div");actions.className="grid2";
+   const details=document.createElement("button");details.type="button";details.className="secondary";details.textContent="View Details";
    const approve=document.createElement("button");approve.type="button";approve.textContent="Approve shop";
    const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent="Reject application";
+   const detailPanel=document.createElement("section");detailPanel.className="shoprow hidden";detailPanel.style.marginTop="12px";detailPanel.setAttribute("aria-live","polite");
+   details.setAttribute("aria-expanded","false");
+   details.addEventListener("click",()=>{
+    const opening=detailPanel.classList.contains("hidden");
+    detailPanel.classList.toggle("hidden",!opening);
+    details.textContent=opening?"Hide Details":"View Details";
+    details.setAttribute("aria-expanded",String(opening));
+    if(opening&&!detailPanel.childElementCount){
+     const heading=document.createElement("strong");heading.textContent="Application details";detailPanel.append(heading);
+     const fields=[
+      ["Business name",request.business_name],
+      ["Owner's full name",request.owner_full_name],
+      ["Owner email",request.email],
+      ["Phone number",request.phone],
+      ["Submitted",registrationDate(request.created_at)],
+      ["Application status",request.status||"Pending review"]
+     ];
+     fields.forEach(([label,value])=>{const line=document.createElement("small");line.style.display="block";line.style.marginTop="8px";line.textContent=label+": "+(value==null||value===""?"Not provided":String(value));detailPanel.append(line)});
+     const note=document.createElement("small");note.style.display="block";note.style.marginTop="12px";note.style.color="var(--muted)";note.textContent="Business address and business type are not currently collected on the shop application form.";detailPanel.append(note);
+    }
+   });
    approve.addEventListener("click",()=>reviewRegistrationRequest(request,"approve",approve));
    reject.addEventListener("click",()=>reviewRegistrationRequest(request,"reject",reject));
-   actions.append(approve,reject);card.append(title,owner,email,phone,date,actions);registrationsList.append(card);
+   actions.append(details,approve,reject);card.append(title,owner,email,phone,date,actions,detailPanel);registrationsList.append(card);
   });
  }
  async function loadRegistrationRequests(){
